@@ -1,0 +1,53 @@
+Baikal Offline — source data
+© OpenStreetMap contributors, https://www.openstreetmap.org/copyright
+Geofabrik OpenStreetMap extract, 2026-12-24T21:21:14Z.
+https://download.geofabrik.de/russia/siberian-fed-district.html
+The derived map.sqlite and graph.bin are distributed under ODbL 1.0:
+https://opendatacommons.org/licenses/odbl/1-0/
+These files are contained directly in the APK's assets directory and may be extracted for reuse under that license.
+Map coverage: 103.65–108.15 E, 51.65–53.75 N.
+
+Weather forecast: Open-Meteo (https://open-meteo.com/en/docs).
+Climate: ECMWF ERA5 reanalysis via Open-Meteo Historical Weather API, daily 1991–2020 aggregated to monthly averages. https://open-meteo.com/en/docs/historical-weather-api
+
+Offline translation engine: @browsermt/bergamot-translator 0.4.9, MPL-2.0.
+https://github.com/browsermt/bergamot-translator (source)
+Unmodified Firefox Translations models: zh-Hans→en 2.1, en→zh-Hans 2.2, ru→en 2.1, en→ru 2.1. Mozilla model registry (check individual artifact terms before redistribution):
+https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/translations-models/records
+https://github.com/mozilla/translations
+Translation runs in local WebAssembly, pivots through English and does not make network requests.
+Offline speech recognition: Vosk Android 0.3.75, Apache-2.0.
+https://github.com/alphacep/vosk-api
+Bundled small-cn-0.22 and small-ru-0.22 models, Apache-2.0.
+https://alphacephei.com/vosk/models
+JNA 5.18.1 (LGPL-2.1-or-later / Apache-2.0):
+https://github.com/java-native-access/jna
+Currency reference: Bank of China official quotation on 2026-12-25 23:26:01 China time:
+RUB per 100: spot/cash buy 7.84 CNY, sell 8.24 CNY, BOC reference 8.15 CNY.
+https://www.boc.cn/sourcedb/whpj/?keywords=New+BOC
+Emergency: https://irkutsk.china-consulate.gov.cn/lqdt/202603/t20260323_11879003.htm
+
+Verified itinerary location sources:
+Montana Hostel address: https://montanahostel38.ru/contacts/
+Legenda Bajkala Hotel address and coordinates: https://legend-of-baikal.ru/contacts/
+Irkutsk International Airport address: https://iktport.ru/ru/about/airportcontacts
+Montana and international terminal coordinates cross-checked against OpenStreetMap extract.
+
+Baikal Plus v1.4: Tesseract.js 6.0.1 and tesseract.js-core 6.0.0, Apache-2.0.
+https://github.com/naptha/tesseract.js
+OCR models rus, chi_sim, eng, tessdata_fast (Apache-2.0):
+https://github.com/tesseract-ocr/tessdata_fast
+Photos and recognized text are processed locally; no external OCR or translation request.
+Navigation progress is geometric guidance and does not replace road signs or real-time conditions.
+
+Distribution scope / 分发范围
+The notices above describe the reference APK. This repository excludes the
+database, routing graph, trained models, runtimes and native libraries.
+Map database license: https://opendatacommons.org/licenses/odbl/1-0/
+Weather attribution: https://open-meteo.com/ (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Bergamot license: https://www.mozilla.org/en-US/MPL/2.0/
+Apache license: https://www.apache.org/licenses/LICENSE-2.0
+Check each weight file against its upstream record and preserve required
+license texts, third-party notices and corresponding source access before
+redistributing binaries. Engine licensing alone does not establish model rights.

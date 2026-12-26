@@ -1,0 +1,22 @@
+# Reproducible outputs / downloaded model archives
+/build/
+/dist/
+/work/
+/tools/
+*.apk
+*.apk.idsig
+*.dex
+*.class
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.env
+signing-password.txt
+signing.properties
+local.properties
+.gradle/
+.idea/
+*.iml
+.DS_Store
