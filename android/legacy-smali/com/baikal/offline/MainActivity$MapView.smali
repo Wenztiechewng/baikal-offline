@@ -15,6 +15,8 @@
 
 
 # instance fields
+.field private baseCache:Lcom/baikal/offline/BaseMapCache;
+
 .field colors:[I
 
 .field cx:F
@@ -1021,6 +1023,58 @@
 
     invoke-virtual {v9, v0}, Landroid/graphics/Canvas;->drawColor(I)V
 
+    # Keep route, GPS, POIs and labels outside the cached vector layer.
+    iget-object v0, v8, Lcom/baikal/offline/MainActivity$MapView;->baseCache:Lcom/baikal/offline/BaseMapCache;
+    if-nez v0, :cache_ready
+    new-instance v0, Lcom/baikal/offline/BaseMapCache;
+    invoke-direct {v0}, Lcom/baikal/offline/BaseMapCache;-><init>()V
+    iput-object v0, v8, Lcom/baikal/offline/MainActivity$MapView;->baseCache:Lcom/baikal/offline/BaseMapCache;
+
+    :cache_ready
+    move-object v1, v9
+    move-object v2, v8
+    iget-object v3, v8, Lcom/baikal/offline/MainActivity$MapView;->layer:Lcom/baikal/offline/MainActivity$Layer;
+    iget v4, v8, Lcom/baikal/offline/MainActivity$MapView;->cx:F
+    iget v5, v8, Lcom/baikal/offline/MainActivity$MapView;->cy:F
+    iget v6, v8, Lcom/baikal/offline/MainActivity$MapView;->mpp:F
+    iget-boolean v7, v8, Lcom/baikal/offline/MainActivity$MapView;->scaling:Z
+    invoke-virtual/range {v0 .. v7}, Lcom/baikal/offline/BaseMapCache;->begin(Landroid/graphics/Canvas;Landroid/view/View;Ljava/lang/Object;FFFZ)Landroid/graphics/Canvas;
+    move-result-object v9
+    if-eqz v9, :live_overlays
+    const/high16 v10, 0x40000000
+
+    .line 223
+    iget-object v0, v8, Lcom/baikal/offline/MainActivity$MapView;->layer:Lcom/baikal/offline/MainActivity$Layer;
+
+    iget-object v0, v0, Lcom/baikal/offline/MainActivity$Layer;->f:Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v6
+
+    :goto_0
+    invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    const/16 v12, 0xb
+
+    const/4 v1, 0x4
+
+    const/16 v13, 0x8
+
+    const/4 v14, 0x0
+
+    const/4 v15, 0x1
+
+    if-nez v0, :cond_1e
+
+    iget-object v0, v8, Lcom/baikal/offline/MainActivity$MapView;->baseCache:Lcom/baikal/offline/BaseMapCache;
+    move-object/from16 v1, p1
+    invoke-virtual {v0, v9, v1}, Lcom/baikal/offline/BaseMapCache;->finish(Landroid/graphics/Canvas;Landroid/graphics/Canvas;)V
+
+    :live_overlays
+    move-object/from16 v9, p1
     .line 222
     invoke-virtual/range {p1 .. p1}, Landroid/graphics/Canvas;->save()I
 
@@ -1068,31 +1122,11 @@
 
     invoke-virtual {v9, v0, v1}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 223
-    iget-object v0, v8, Lcom/baikal/offline/MainActivity$MapView;->layer:Lcom/baikal/offline/MainActivity$Layer;
-
-    iget-object v0, v0, Lcom/baikal/offline/MainActivity$Layer;->f:Ljava/util/ArrayList;
-
-    invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
-
-    move-result-object v6
-
-    :goto_0
-    invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v0
-
     const/16 v12, 0xb
-
     const/4 v1, 0x4
-
     const/16 v13, 0x8
-
     const/4 v14, 0x0
-
     const/4 v15, 0x1
-
-    if-nez v0, :cond_1e
 
     .line 227
     iget-object v0, v8, Lcom/baikal/offline/MainActivity$MapView;->this$0:Lcom/baikal/offline/MainActivity;
@@ -3071,7 +3105,7 @@
 
     move-object/from16 v0, p0
 
-    move-object/from16 v1, p1
+    move-object v1, v9
 
     invoke-virtual/range {v0 .. v5}, Lcom/baikal/offline/MainActivity$MapView;->stroke(Landroid/graphics/Canvas;Landroid/graphics/Path;IFZ)V
 
@@ -3113,7 +3147,7 @@
     :goto_14
     move-object/from16 v0, p0
 
-    move-object/from16 v1, p1
+    move-object v1, v9
 
     invoke-virtual/range {v0 .. v5}, Lcom/baikal/offline/MainActivity$MapView;->stroke(Landroid/graphics/Canvas;Landroid/graphics/Path;IFZ)V
 
